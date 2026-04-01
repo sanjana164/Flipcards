@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FlipReady</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-title">Flip<span>Ready</span></div>
+    <div class="streak-badge">🔥 <span id="streak-count">4</span> day streak</div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-header">
+      <div style="font-size:14px;color:var(--text2);">What are you prepping today?</div>
+    </div>
+    <div class="section-label">Decks</div>
+    <div class="deck-grid" id="deck-grid"></div>
+    <div class="daily-card" onclick="startDailyQuick()">
+      <div class="daily-label">⚡ Quick Fire</div>
+      <div class="daily-text">10 random cards across all decks</div>
+      <div class="daily-tap">Tap to start →</div>
+    </div>
+  </div>
+
+  <!-- STUDY -->
+  <div class="screen" id="screen-study">
+    <div class="study-header">
+      <div class="back-btn" onclick="goHome()">←</div>
+      <div class="study-title" id="study-deck-name">DSA</div>
+    </div>
+    <div class="study-progress-wrap">
+      <div class="study-progress-track"><div class="study-progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="study-counter"><span id="card-current">1</span> / <span id="card-total">10</span></div>
+    </div>
+    <div class="card-viewport">
+      <div class="card-wrap" id="card-wrap" onclick="flipCard()">
+        <div class="card-inner" id="card-inner">
+          <div class="card-face card-front">
+            <div class="card-q-label">Question</div>
+            <div class="card-q-text" id="card-question">What is the time complexity of binary search?</div>
+            <div class="tap-hint">tap to reveal →</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-a-label">Answer</div>
+            <div class="card-a-text" id="card-answer">O(log n)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <div class="action-btn btn-miss" onclick="markCard('miss')">✗ Missed</div>
+      <div class="action-btn btn-skip" onclick="markCard('skip')">— Skip</div>
+      <div class="action-btn btn-got" onclick="markCard('got')">✓ Got it</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="results-wrap">
+      <div class="results-big" id="results-pct">80%</div>
+      <div class="results-label">accuracy this session</div>
+      <div class="results-grid">
+        <div class="results-stat"><div class="results-stat-num results-num-green" id="res-got">8</div><div class="results-stat-lbl">Got it</div></div>
+        <div class="results-stat"><div class="results-stat-num results-num-red" id="res-miss">2</div><div class="results-stat-lbl">Missed</div></div>
+      </div>
+      <button class="btn-restart" onclick="restartDeck()">Study Again</button>
+      <button class="btn-home" onclick="goHome()">Back to Decks</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="screen" id="screen-progress">
+    <div class="progress-wrap">
+      <div class="progress-title">Your Progress</div>
+      <div class="progress-sub">Keep the streak alive 💪</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-num" id="total-studied">47</div><div class="stat-box-lbl">Cards studied</div></div>
+        <div class="stat-box"><div class="stat-box-num">4</div><div class="stat-box-lbl">Day streak</div></div>
+        <div class="stat-box"><div class="stat-box-num" id="avg-acc">74%</div><div class="stat-box-lbl">Accuracy</div></div>
+      </div>
+      <div class="hm-label">Activity — last 28 days</div>
+      <div class="heatmap-row" id="heatmap"></div>
+      <div class="mastery-section">
+        <div class="mastery-title">Mastery by deck</div>
+        <div id="mastery-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="showScreen('home')">
+      <div class="nav-icon">◫</div>
+      <div class="nav-label">Decks</div>
+    </div>
+    <div class="nav-item" id="nav-progress" onclick="showScreen('progress')">
+      <div class="nav-icon">◎</div>
+      <div class="nav-label">Progress</div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
